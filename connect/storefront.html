@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Storefront worksheet · The Storefront Guide</title>
+<style>
+* { box-sizing: border-box }
+:root { color-scheme: light; --ink: #381d28; --wine: #661e35; --border: #a99c98; --paper: #fffaf2 }
+body { margin: 0; color: var(--ink); background: #dce4e8; font: 1rem/1.55 system-ui, sans-serif }
+main { max-width: 53rem; margin: 2rem auto; padding: clamp(1.2rem,5vw,3.2rem); background: var(--paper); border: 1px solid var(--border); box-shadow: 0 10px 35px #54334410 }
+h1, h2 { margin: .4em 0; font: normal clamp(2.5rem,7vw,4.5rem)/1.03 Georgia,serif; color: var(--wine) }
+h2 { font-size: 1.85rem }
+section { margin-top: 1.8rem; border-top: 1px solid var(--border); padding-top: 1.4rem }
+p { max-width: 62ch }
+label,legend { font-weight: 650 }
+label { display: block; margin-top: 1rem }
+input[type=text],select,textarea { width: 100%; margin-top: .3rem; padding: .7rem; border: 1px solid var(--border); border-radius: .25rem; background: #fff; color: var(--ink); font: inherit }
+textarea { min-height: 5rem; resize: vertical }
+fieldset { padding: 0; margin: 1rem 0; border: 0 }
+fieldset label { display: inline-flex; gap: .4em; align-items: center; margin: .35em 1.2em 0 0; min-height: 2.75rem }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 0 1rem }
+button { border-radius: .25rem; border: 1px solid var(--wine); padding: .75rem 1.1rem; background: var(--wine); color: white; font: inherit; font-weight: 650; cursor: pointer }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 3px solid #176185; outline-offset: 3px }
+#preview { min-height: 10rem } #status { display: block; min-height: 1.6rem; margin-top: .5rem }
+@media(max-width: 55rem) { main { margin: 0 } }
+</style>
+</head>
+<body><main>
+<h1>Storefront worksheet</h1>
+<p>Bring the parts of your listing you want help with into your AI chat. Everything stays on this page until you copy it. Closing or refreshing clears the form.</p>
+<section aria-labelledby="about"><h2 id="about">Your listing</h2>
+<div class="grid">
+<div><label for="business">Public business name</label><input id="business" type="text"></div>
+<div><label for="category">Category and service area</label><input id="category" type="text" placeholder="Florist in Reno, Nevada"></div>
+</div>
+<fieldset><legend>Which listings do you manage?</legend><label><input type="checkbox" value="The Knot" name="listing"> The Knot</label><label><input type="checkbox" value="WeddingWire" name="listing"> WeddingWire</label></fieldset>
+<label for="plan">WeddingPro plan</label><select id="plan"><option>Unsure</option><option>Basic / free</option><option>Paid</option></select>
+</section>
+<section aria-labelledby="edit"><h2 id="edit">What needs work?</h2>
+<p>Use the labels in your own dashboard. Leave out passwords, home addresses, billing details and customer information.</p>
+<label for="fields">Field names and current wording</label><textarea id="fields" placeholder="The Knot · Description — current wording…"></textarea>
+<label for="facts">Facts the assistant may use</label><textarea id="facts" placeholder="Services, package inclusions, approved photos, or rates you want to publish"></textarea>
+<label for="checks">What have you checked, and what is pending?</label><textarea id="checks" placeholder="Saved in the editor. Public listing not checked yet."></textarea>
+</section>
+<section aria-labelledby="share"><h2 id="share">Review and copy</h2>
+<p>Read the exact text below. Paste it into the same chat as the storefront skill. Ask for edits, review them, then save your choices in WeddingPro.</p>
+<label for="preview">Text to share</label><textarea id="preview" readonly></textarea>
+<button id="copy" type="button" disabled>Copy for my assistant</button><output id="status" aria-live="polite"></output>
+</section></main>
+<script>
+const byId = id => document.getElementById(id);
+const preview = byId("preview");
+const button = byId("copy");
+function refresh() {
+  const listings = Array.from(document.querySelectorAll('[name="listing"]:checked'), box => box.value);
+  const fields = [["Business", byId("business").value], ["Category and area", byId("category").value],
+    ["Listings", listings.join(", ")], ["Current fields", byId("fields").value],
+    ["Confirmed facts", byId("facts").value], ["Checks and pending work", byId("checks").value]];
+  const filled = fields.filter(([,value]) => value.trim());
+  button.disabled = !filled.length;
+  preview.value = filled.length ? ["Help me edit my WeddingPro storefront.", "Plan: " + byId("plan").value,
+    ...filled.map(([label,value]) => label + ": " + value.trim()),
+    "Use my confirmed facts. Give me the proposed wording, where to enter it and how to check it. I will review and save the edits."].join("\n\n") : "";
+  byId("status").textContent = "";
+}
+document.addEventListener("input", refresh);
+document.addEventListener("change", refresh);
+button.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(preview.value);
+    byId("status").textContent = "Copied. Paste it into your setup chat.";
+  } catch {
+    preview.focus(); preview.select();
+    byId("status").textContent = "Text selected. Use your device’s Copy command.";
+  }
+});
+refresh();
+</script></body></html>
