@@ -2,7 +2,7 @@
 
 ## Storefront fields
 
-Open the [storefront worksheet file](storefront.html) on GitHub and choose **Download raw file** (the down arrow). Open the saved HTML file in your browser. Choose your listings and enter only the fields you want help with. Review the preview, copy it into the same chat as the skill, and ask for suggested wording. The worksheet works offline and clears when you reload or close it. You choose which changes to save in WeddingPro.
+Open the [storefront worksheet file](storefront.html) on GitHub and choose **Download raw file** (the down arrow). On a narrow screen, look under **More file actions (⋯) → Raw file content → Download**. Open the saved HTML file in your browser. Choose your listings and enter only the fields you want help with. Review the preview, copy it into the same chat as the skill, and ask for suggested wording. The worksheet works offline and clears when you reload or close it. You choose which changes to save in WeddingPro.
 
 ## Inquiry emails
 

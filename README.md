@@ -8,7 +8,7 @@ A paste-in AI guide for wedding vendors on **The Knot** and **WeddingWire**. Tur
 
 ## Start in a fresh chat
 
-1. Open the skill above and choose **Copy raw file** in GitHub’s file toolbar. Paste it into your preferred AI chat.
+1. Open the skill above. On desktop, choose **Copy raw file** in GitHub’s file toolbar. On a phone, open **More file actions (⋯) → Raw file content → Copy**. You can also [open the plain text](https://raw.githubusercontent.com/edcadet10/weddingpro-storefront-setup/main/SKILL.md) and select all. Paste it into your preferred AI chat.
 2. Tell the assistant your vendor category, plan, and which listings you manage. If you have a checklist, paste the unfinished items. Starting from scratch is fine.
 3. Open WeddingPro alongside the chat. The assistant drafts your copy and names the fields to edit. You choose what to save, then check each public listing in a signed-out window.
 
